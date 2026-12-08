@@ -3,6 +3,7 @@ build:
   os: ubuntu-22.04
   tools:
     # this ensures a viable `mamba` is on `$PATH``
+    # Test comment to check the rtd preview
     python: mambaforge-latest
   commands:
     - mamba install -c conda-forge -c nodefaults pixi
