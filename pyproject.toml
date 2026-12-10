@@ -47,14 +47,6 @@ pytest-playwright = ">=0.8.0"
 pytest-html = ">=4.2.0"
 pytest-rerunfailures = ">=15.1,<16"
 
-[tool.pixi.feature.beta]
-# Each label channel holds the pre-releases of one package; the README says how to follow another one.
-channels = [
-  "conda-forge/label/jupyterlab_rc",
-  "conda-forge/label/notebook_rc",
-  "conda-forge",
-]
-
 [tool.pixi.feature.beta.tasks]
 # jupyter lite build stores its doit cache in the working directory, so the beta build runs in .beta.
 build-beta = "rm -rf .beta dist/beta && mkdir .beta && cd .beta && jupyter lite build --lite-dir .. --output-dir ../dist/beta --no-sourcemaps --disable-addons=jupyterlite-xeus && python ../scripts/beta_site.py ../dist ../dist/beta"
@@ -67,23 +59,25 @@ ipycanvas = ">=0.9.1"
 ipyleaflet = ">=0.20.0,<0.21"
 ipympl = ">=0.8.2"
 ipywidgets = ">=8.1.7"
-jupyter-ai-lite = ">=0.22.0,<0.23"
-jupyterlab = ">=4.7.0rc0,<4.8.0a0"
 jupyterlab-language-pack-fr-fr = ">=4.4.post3,<5"
 jupyterlab-language-pack-zh-cn = ">=4.4.post3,<5"
 jupyterlab-fasta = ">=3.3.0"
 jupyterlab-geojson = ">=3.4.0"
 jupyterlab-night = ">=0.5.2,<0.6"
-notebook = ">=7.7.0rc0,<7.8.0a0"
 pip = ">=25.3,<26"
 plotly = ">=6"
 micromamba = ">=2.0.5"
 nodejs = ">=22"
 
-# The JupyterLite packages come from PyPI so that their pre-releases can be used without waiting for conda-forge.
-# They must all stay on PyPI together: pixi solves conda packages first, and the others depend on jupyterlite-core.
+# The JupyterLite, JupyterLab and Notebook packages come from PyPI so that their pre-releases can be used without waiting for conda-forge.
+# pixi solves conda packages first, so every package that depends on one of them must come from PyPI too:
+# jupyterlite-pyodide-kernel, jupyterlite-terminal and jupyterlite-xeus depend on jupyterlite-core,
+# and jupyter-ai-lite depends on jupyterlab through jupyterlab-cell-input-footer.
 [tool.pixi.feature.beta.pypi-dependencies]
+jupyter-ai-lite = ">=0.22.0,<0.23"
+jupyterlab = ">=4.7.0rc0,<4.8"
 jupyterlab-open-url-parameter = ">=0.3.0"
+notebook = ">=7.7.0rc0,<7.8"
 jupyterlite-core = ">=0.9.0rc0,<0.10"
 jupyterlite-pyodide-kernel = ">=0.9.0b0,<0.10"
 jupyterlite-terminal = ">=1.9.0,<2"
