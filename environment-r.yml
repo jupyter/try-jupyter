@@ -1,7 +1,12 @@
 name: xeus-r-kernel
 channels:
-  - https://prefix.dev/emscripten-forge-4x
+  - https://prefix.dev/emscripten-forge/6x
   - https://prefix.dev/conda-forge
 dependencies:
-  - xeus-r >= 0.7.0
+  - xeus-r >= 1.0.0
   - r-ggplot2
+  - r-cli
+  - r-farver
+  - r-htmltools
+  - r-jupyter.display
+  - r-rcolorbrewer
